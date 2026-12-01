@@ -1,6 +1,7 @@
 "use client";
 
 import type { projectConfig } from "@/lib/types";
+import { VideoFrame } from "./VideoFrame";
 
 interface ProjectCardProps {
   item: projectConfig & { images?: string[]; videoId?: string | null };
@@ -18,15 +19,7 @@ export function ProjectCard({ item }: ProjectCardProps) {
     <a href={`/project/${item.id}/`} className="group flex h-full flex-col bg-muted border border-border/50 overflow-hidden hover:border-foreground/20 hover:bg-card select-none">
       {hasVideo ? (
         <div className="aspect-4/3 overflow-hidden border-b border-border">
-          <iframe
-            src={`https://player.vimeo.com/video/${item.videoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&controls=0`}
-            title={`${item.data.title} demo video`}
-            frameBorder="0"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="w-full h-full object-cover pointer-events-none"
-            loading="lazy"
-          />
+          <VideoFrame src={`https://player.vimeo.com/video/${item.videoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&controls=0`} title={`${item.data.title} demo video`} className="object-cover pointer-events-none" />
         </div>
       ) : firstImage ? (
         <div className="aspect-4/3 overflow-hidden border-b border-border">
