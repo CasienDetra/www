@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [v3.17.0](https://github.com/undefined/undefined/releases/tag/v3.17.0) | 2026-12-02
+
+### Features
+- video: show skeleton until vimeo iframe loads [ae4f55d](https://github.com/undefined/undefined/commit/ae4f55d)
+### Bug Fixes
+- seo: replace em dashes in page titles with pipes [debce0a](https://github.com/undefined/undefined/commit/debce0a)
+### Other
+- lighthouse: improve lighthouse performence [7aa5491](https://github.com/undefined/undefined/commit/7aa5491)
+
 ## [v3.16.0](https://github.com/undefined/undefined/releases/tag/v3.16.0) | 2026-11-27
 
 ### Features
