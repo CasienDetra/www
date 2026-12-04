@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { projectConfig } from "@/lib/types";
+import { VideoFrame } from "./VideoFrame";
 
 type ProjectWithVideo = projectConfig & { heroImage?: string; videoId?: string | null };
 
@@ -55,14 +56,7 @@ function VideoCard({ item, videoId }: { item: projectConfig; videoId: string }) 
           {/* The Vimeo player is ~480 KB of JS; mount it only once the card
               has scrolled into view instead of paying for it on page load. */}
           {hasEntered && (
-            <iframe
-              src={shouldPlay ? embedUrl : `https://player.vimeo.com/video/${videoId}?badge=0&autopause=0&player_id=0&app_id=58479&muted=1&controls=0`}
-              title={`${item.data.title} demo video`}
-              frameBorder="0"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="w-full h-full object-cover pointer-events-none"
-            />
+            <VideoFrame src={shouldPlay ? embedUrl : `https://player.vimeo.com/video/${videoId}?badge=0&autopause=0&player_id=0&app_id=58479&muted=1&controls=0`} title={`${item.data.title} demo video`} className="object-cover pointer-events-none" />
           )}
         </div>
 

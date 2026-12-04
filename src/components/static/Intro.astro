@@ -5,8 +5,8 @@ import KoiPond from "@/components/client/KoiPond";
 const bioLines = [
 "Yanouk",
 "Web developer and designer.",
-"I build fast, thoughtful Products",
-"and tell its story."
+"I build fast,",
+"thoughtful Products"
 ];
 
 const loremPool = [
@@ -37,9 +37,9 @@ const bioStart = Math.floor((BG_ROWS - bioLines.length) / 2);
 const rows = Array.from({ length: BG_ROWS }, (_, r) => {
     const bi = r - bioStart;
     if (bi >= 0 && bi < bioLines.length) {
-        const bio = bioLines[bi];
-        const pre = loremLine(5) + " ";
-        return { pre, bio, post: " " + loremLine(Math.max(0, ROW_CHARS - bio.length - pre.length - 1)) };
+        // Intro lines live inside the filler grid: short dim prefix before
+        // each cream line (Montrey-style), full filler rows everywhere else.
+        return { pre: loremLine(6), bio: bioLines[bi], post: "" };
     }
     return { pre: loremLine(ROW_CHARS), bio: null, post: "" };
 });
@@ -47,10 +47,11 @@ const rows = Array.from({ length: BG_ROWS }, (_, r) => {
 
 <section id="intro" data-koi-pond class="relative isolate flex min-h-[calc(100dvh-2.625rem)] flex-col items-center justify-center gap-16 overflow-hidden border border-border px-6 md:px-16">
     <KoiPond client:load />
-    <div id="introBlock" data-koi-dim class="relative z-10 select-none w-full mx-auto font-mono leading-loose overflow-x-auto whitespace-nowrap">
+    <div id="introBlock" data-koi-dim class="relative z-10 select-none w-full max-w-2xl mx-auto text-left font-mono leading-loose">
         {rows.map((row) => (
-            <p class="text-[13px] sm:text-sm md:text-xl">
-                <span aria-hidden="true" data-pagefind-ignore class="opacity-40">{row.pre}</span>{row.bio && <span class="text-primary font-medium">{row.bio}</span>}<span aria-hidden="true" data-pagefind-ignore class="opacity-40">{row.post}</span>
+            <p class="text-[11px] sm:text-sm md:text-xl whitespace-nowrap overflow-hidden">
+                <span aria-hidden="true" data-pagefind-ignore class="opacity-30">{row.pre}</span>
+                {row.bio && <> <span class="text-primary font-medium">{row.bio}</span></>}
             </p>
         ))}
     </div>
@@ -58,4 +59,49 @@ const rows = Array.from({ length: BG_ROWS }, (_, r) => {
         more about me <RiArrowDownSLine className="inline size-4" />
     </a>
 </section>
+
+<script>
+    // Layered sine waves for constant, fluid, wind-like motion.
+    // Clip in % of each line so it stays aligned as the block scales.
+    function wave(t: number, y: number): number {
+        return (
+            Math.sin(y * 0.15 - t * 1.0) * 0.35 +
+            Math.sin(y * 0.08 + t * 1.4 + 2.1) * 0.30 +
+            Math.sin(y * 0.04 - t * 1.9 + 4.7) * 0.20 +
+            Math.sin(y * 0.20 + t * 0.8 + 1.3) * 0.15
+        );
+    }
+
+    document.addEventListener("astro:page-load", () => {
+        const block = document.getElementById("introBlock");
+        if (!block || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const lines = Array.from(block.querySelectorAll<HTMLElement>("p"));
+        // Time-driven, not frame-driven: the wave advances by real elapsed
+        // seconds, so 60/120/144 Hz displays all move at the same speed and
+        // no frame skips cause jumps. Row step 2.4 keeps neighbouring lines
+        // moving together (i*4 made them jitter against each other).
+        let t = 0;
+        let last = performance.now();
+        let raf = 0;
+        const frame = (now: number) => {
+            t += Math.min(0.05, (now - last) / 1000) * 1.1;
+            last = now;
+            lines.forEach((el, i) => {
+                const n = wave(t, i * 2.4);
+                // Old 78-94% range tightened to 80-92%: desktop filler
+                // ends ~93% so the wave still trims its tail, while the
+                // mobile bio row (~94% of the box) clears the max cut.
+                const pct = 86 + n * 6;
+                el.style.clipPath = `polygon(0 0, ${pct}% 0, ${pct}% 100%, 0 100%)`;
+            });
+            raf = requestAnimationFrame(frame);
+        };
+        raf = requestAnimationFrame(frame);
+        document.addEventListener(
+            "astro:before-swap",
+            () => cancelAnimationFrame(raf),
+            { once: true },
+        );
+    });
+</script>
 

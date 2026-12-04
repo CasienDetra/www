@@ -176,11 +176,32 @@
   --sidebar-ring: #e8b263;
 }
 
-/* * SHIKI CODE BLOCKS - DARK MODE */
-.dark .astro-code,
-.dark .astro-code span {
+/* * SHIKI CODE BLOCKS - always-dark editor style with CSS line numbers */
+.astro-code {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+.astro-code,
+.astro-code span {
   color: var(--shiki-dark) !important;
   background-color: var(--shiki-dark-bg) !important;
+}
+.astro-code code {
+  counter-reset: line;
+}
+.astro-code code .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.75rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: var(--muted-foreground);
+  opacity: 0.55;
+  user-select: none;
 }
 
 /* * PAGEFIND SEARCH */
@@ -264,7 +285,12 @@
   right: -1px;
   bottom: 100%;
   left: -1px;
-  border-inline: 1px solid var(--border);
+  /* Top row coincides with the box above's bottom border (-1px overlap),
+     so this reads as one line there and closes the band when the page
+     above has no bordered box (e.g. /blog with no content). No bottom:
+     the section's own border-top is that line. */
+  border: 1px solid var(--border);
+  border-bottom: none;
   background-image: repeating-linear-gradient(45deg, var(--border) 0 1px, transparent 1px 7px);
   pointer-events: none;
 }

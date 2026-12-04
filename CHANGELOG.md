@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [v3.18.0](https://github.com/undefined/undefined/releases/tag/v3.18.0) | 2026-12-04
+
+### Features
+- koi: rounded ripple rings and burst trails [9402536](https://github.com/undefined/undefined/commit/9402536)
+### Other
+- shorten featured section link labels [0e627a4](https://github.com/undefined/undefined/commit/0e627a4)
+- blog: dark editor code blocks and closed hatch bands [4ce513a](https://github.com/undefined/undefined/commit/4ce513a)
+- hero: compact mixed-grid intro with retuned wave [f41c812](https://github.com/undefined/undefined/commit/f41c812)
+
+## [v3.17.0](https://github.com/undefined/undefined/releases/tag/v3.17.0) | 2026-12-02
+
+### Features
+- video: show skeleton until vimeo iframe loads [ae4f55d](https://github.com/undefined/undefined/commit/ae4f55d)
+### Bug Fixes
+- seo: replace em dashes in page titles with pipes [debce0a](https://github.com/undefined/undefined/commit/debce0a)
+### Other
+- lighthouse: improve lighthouse performence [7aa5491](https://github.com/undefined/undefined/commit/7aa5491)
+
 ## [v3.16.0](https://github.com/undefined/undefined/releases/tag/v3.16.0) | 2026-11-27
 
 ### Features

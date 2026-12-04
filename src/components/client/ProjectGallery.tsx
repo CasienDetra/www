@@ -2,6 +2,7 @@
 
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
 import { useState, useRef, useCallback, useMemo } from "react";
+import { VideoFrame } from "./VideoFrame";
 
 interface GalleryImage {
   src: string;
@@ -76,7 +77,7 @@ export default function ProjectGallery({ images, videoId, title }: { images: Gal
 
   return (
     <div onWheel={handleWheel} className="select-none">
-      <div className="aspect-video border border-border overflow-hidden bg-muted">{current.type === "image" ? <img src={current.src} alt={current.alt} className="w-full h-full object-contain" /> : <iframe src={`https://player.vimeo.com/video/${current.videoId}?badge=0&autopause=0&player_id=0&app_id=58479&controls=0`} title={current.alt} frameBorder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" className="w-full h-full" />}</div>
+      <div className="aspect-video border border-border overflow-hidden bg-muted">{current.type === "image" ? <img src={current.src} alt={current.alt} className="w-full h-full object-contain" /> : <VideoFrame key={current.videoId} src={`https://player.vimeo.com/video/${current.videoId}?badge=0&autopause=0&player_id=0&app_id=58479&controls=0`} title={current.alt} />}</div>
 
       {items.length > 1 && (
         <div className="flex justify-center items-center gap-3 mt-8">
