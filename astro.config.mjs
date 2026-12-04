@@ -62,7 +62,7 @@ export default defineConfig({
         light: "github-light",
         dark: "github-dark",
       },
-      wrap: true,
+      wrap: false,
     },
     remarkPlugins: [remarkMath],
     rehypePlugins: [[rehypeExternalLinks, { target: "_blank", rel: ["nofollow", "noopener", "noreferrer"] }], rehypeKatex, rehypeFigure],
