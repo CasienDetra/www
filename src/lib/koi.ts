@@ -178,6 +178,8 @@ type Koi = {
   temperament: number;
   /** Landing-triggered chase boost (1 at a splash, fades 0.7/s). */
   rush: number;
+  /** Next time a swim wake may spawn (fast swimming / brushing a pad). */
+  nextWake: number;
   swimOffset: number;
   depth: number;
   orbitDir: 1 | -1;
@@ -192,7 +194,7 @@ type Rect = { left: number; top: number; right: number; bottom: number };
 type Kind = "body" | "bodyShade" | "red" | "redShade" | "black" | "fin" | "finShade" | "eye";
 type Sample = { s: number; v: number; d: number; nx: number; ny: number; hw: number };
 type Food = { x: number; y: number; vx: number; vy: number; glyph: string; born: number };
-type Ripple = { x: number; y: number; born: number; amp?: number };
+type Ripple = { x: number; y: number; born: number; amp?: number; scale?: number };
 type Lily = { x: number; y: number; rot: number; phase: number; nextRipple: number };
 /** Tracked cursor for the swipe-startle response. */
 type Pointer = { x: number; y: number; speed: number };
@@ -410,6 +412,7 @@ class World {
         fleeX: 0,
         fleeY: 0,
         rush: 0,
+        nextWake: 2 + r() * 3,
         temperament: 0.84 + r() * 0.32,
         swimOffset: r() * TAU,
         depth: 0.55 + r() * 0.45,
@@ -674,6 +677,36 @@ class World {
       if (food && Math.hypot(food.x - k.nodes[0], food.y - k.nodes[1]) < k.length * 0.18) {
         const eaten = this.food.indexOf(food);
         if (eaten >= 0) this.food.splice(eaten, 1);
+      }
+
+      /* ---------------------------------------------------------------- *
+       * Burst trail: while a koi is genuinely bursting (> 70 px/s —
+       * feeding chases, not casual cruising), big rounded rings drop
+       * from its tail every 0.3s, so a fast run leaves a trailing line
+       * of rings behind it (lifespan 3.05s -> ~10 rings on the path).
+       * Passing within ~90px of a lily pad rings the PAD instead, even
+       * bigger. All rings share the rounded ripple rasterizer via scale.
+       * ---------------------------------------------------------------- */
+      if (this.time >= k.nextWake) {
+        // 0.7s spacing: ~4 rings live per bursting fish, a hint of a
+        // trail instead of a rope of rings.
+        k.nextWake = this.time + (k.speed > 70 ? 0.7 : 0.5);
+        if (k.speed > 70) {
+          let wx = k.nodes[(N - 2) * 2];
+          let wy = k.nodes[(N - 2) * 2 + 1];
+          let amp = 0.55;
+          let scale = 1.6;
+          for (const l of this.lilies) {
+            if (Math.hypot(l.x - k.nodes[0], l.y - k.nodes[1]) < 90) {
+              wx = l.x;
+              wy = l.y;
+              amp = 0.85;
+              scale = 1.7;
+              break;
+            }
+          }
+          this.ripples.push({ x: wx, y: wy, born: this.time, amp, scale });
+        }
       }
 
       // Follow-the-leader spine, with a bend limit per joint.
@@ -942,40 +975,36 @@ class Renderer {
         const p = (time - r.born - ring * 0.45) / 2.6;
         if (p <= 0 || p >= 1) continue;
         const spread = 1 - (1 - p) * (1 - p); // ease-out: quick birth, long settle
-        const radius = 5 + spread * 58;
+        // scale: swim wakes run 1.4-1.7x, click/pad ripples 1.
+        const radius = (5 + spread * 58) * (r.scale ?? 1);
         // amp: click ripples are 1; lily-born ones ride quieter (0.42).
         ctx.globalAlpha = (1 - p) * (ring ? 0.18 : 0.34) * (r.amp ?? 1);
 
         /* ------------------------------------------------------------ *
-         * Ring = one closed hexagon, k = radius in cells (cw/ch).
-         * H = 2k+2 rows, W = 2k+1 columns; row j maps to
-         * x0 = col - k - 0.5 cells, y = (j - k - 0.5) * ch:
-         *   j=0, 2k+1   "-" x k at cols 1..k (flat sides)
-         *   j=1..k      "/" at col k-j, "\" at col k+j (top flanks)
-         *   j=k+1       "\" at col 0, "/" at col 2k (waist)
-         *   j=k+2..2k   mirrored bottom flanks
-         * Corners share one column, so the outline closes for every
-         * k. Re-check against sim if cw/ch or the radius cap changes.
+         * Ring = a rounded ellipse rasterized on the cell grid. Cells
+         * whose center sits within a half-step of radius R get a glyph
+         * picked from the ring tangent via lineGlyph (- top/bottom,
+         * | sides, \ / diagonals), so the outline reads as a smooth
+         * circle, not a polygon. Horizontal pitch is this.cw * 1.8:
+         * mono glyph ink is ~0.6 cell wide, so without the stretch the
+         * ring renders ~13% taller than wide and leans diamond. Rings
+         * from R=20px up verified closed and gap-free in the cell sim;
+         * re-check there if cw/ch or the pitch changes.
          * ------------------------------------------------------------ */
-        const k = Math.max(1, Math.round(radius / this.cw));
-        const dx = this.cw;
+        const R = radius;
+        const dx = this.cw * 1.8;
         const dy = this.ch;
-        const x0 = (col: number) => r.x + (col - k - 0.5) * dx;
-
-        for (let j = 0; j <= 2 * k + 1; j++) {
-          const y = r.y + (j - k - 0.5) * dy;
-
-          if (j === 0 || j === 2 * k + 1) {
-            for (let c = 1; c <= k; c++) ctx.fillText("-", x0(c), y);
-          } else if (j <= k) {
-            ctx.fillText("/", x0(k - j), y);
-            ctx.fillText("\\", x0(k + j), y);
-          } else if (j === k + 1) {
-            ctx.fillText("\\", x0(0), y);
-            ctx.fillText("/", x0(2 * k), y);
-          } else {
-            ctx.fillText("\\", x0(j - k - 1), y);
-            ctx.fillText("/", x0(3 * k + 1 - j), y);
+        const kR = Math.ceil(R / Math.min(dx, dy)) + 1;
+        for (let j = -kR; j <= kR; j++) {
+          const y = r.y + j * dy;
+          for (let c = -kR; c <= kR; c++) {
+            const ex = c * dx;
+            const ey = j * dy;
+            const e = Math.hypot(ex, ey);
+            if (e < 1e-3) continue;
+            const tol = (Math.abs(ex) > Math.abs(ey) ? dx : dy) * 0.5;
+            if (Math.abs(e - R) > tol) continue;
+            ctx.fillText(lineGlyph(-ey / e, ex / e), r.x + ex, y);
           }
         }
       }
@@ -1032,6 +1061,7 @@ class Renderer {
         ctx.fillRect(px + 1, py + 1, cw - 1, ch - 1);
       }
     }
+
     ctx.globalAlpha = 1;
   }
 
