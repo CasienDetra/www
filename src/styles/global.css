@@ -105,75 +105,77 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ! THEME PALETTES (selected via data-theme on <html>) */
-[data-theme="light"] {
-  /* Onyx-light base (#f1f9f9) with warm gruvbox accents. */
-  --background: #f1f9f9;
-  --foreground: #3c3836;
-  --card: #f1f9f9;
-  --card-foreground: #3c3836;
-  --popover: #fdeecd;
-  --popover-foreground: #3c3836;
-  --primary: #af3a03;
-  --primary-foreground: #fdeecd;
-  --secondary: #e5ecd8;
-  --secondary-foreground: #3c3836;
-  --muted: #e2eee9;
-  --muted-foreground: #5f6b6a;
-  --accent: #d8e4de;
-  --accent-foreground: #3c3836;
-  --destructive: #9d0006;
-  --border: #a7b9b3;
-  --input: #a7b9b3;
-  --ring: #af3a03;
-  --chart-1: #8f3f71; /* Purple */
-  --chart-2: #458588; /* Blue */
-  --chart-3: #b8bb26; /* Green */
-  --chart-4: #fabd2f; /* Yellow */
-  --chart-5: #d79921; /* Orange */
-  --sidebar: #e7efe9;
-  --sidebar-foreground: #3c3836;
-  --sidebar-primary: #af3a03;
-  --sidebar-primary-foreground: #fdeecd;
-  --sidebar-accent: #e2eee9;
-  --sidebar-accent-foreground: #3c3836;
-  --sidebar-border: #a7b9b3;
-  --sidebar-ring: #af3a03;
+/* ! INK & PAPER (the single fixed theme; no light/dark switch) */
+:root {
+  /* Warm paper ground with near-black ink type; the only saturated
+     color is a seal-red used for focus rings and destructive states. */
+  --background: #f6f2ea;
+  --foreground: #201c17;
+  --card: #fbf8f1;
+  --card-foreground: #201c17;
+  --popover: #fbf8f1;
+  --popover-foreground: #201c17;
+  --primary: #201c17;
+  --primary-foreground: #f6f2ea;
+  --secondary: #eae4d6;
+  --secondary-foreground: #201c17;
+  --muted: #eae4d6;
+  --muted-foreground: #6e675b;
+  --accent: #e0d9c8;
+  --accent-foreground: #201c17;
+  --destructive: #9c2c1d;
+  --border: #d8d0bd;
+  --input: #cdc4af;
+  --ring: #9c2c1d;
+  --chart-1: #35566b; /* Ink blue */
+  --chart-2: #9c2c1d; /* Seal red */
+  --chart-3: #5d6e3d; /* Moss */
+  --chart-4: #b3812f; /* Ochre */
+  --chart-5: #6e4a5e; /* Plum */
+  --sidebar: #f2eee5;
+  --sidebar-foreground: #201c17;
+  --sidebar-primary: #201c17;
+  --sidebar-primary-foreground: #f6f2ea;
+  --sidebar-accent: #eae4d6;
+  --sidebar-accent-foreground: #201c17;
+  --sidebar-border: #d8d0bd;
+  --sidebar-ring: #9c2c1d;
 }
 
-[data-theme="dark"] {
-  /* Midnight: a tinted dark palette, not pure OLED black. */
-  --background: #151821;
-  --foreground: #e4e6ec;
-  --card: #1a1e29;
-  --card-foreground: #e4e6ec;
-  --popover: #1e2230;
-  --popover-foreground: #e4e6ec;
-  --primary: #e8b263; /* warm amber, echoes the koi */
-  --primary-foreground: #1b1408;
-  --secondary: #242a38;
-  --secondary-foreground: #e4e6ec;
-  --muted: #242a38;
-  --muted-foreground: #98a1b3;
-  --accent: #2e3647;
-  --accent-foreground: #e4e6ec;
-  --destructive: #f0716c;
-  --border: #2a3142;
-  --input: #333c50;
-  --ring: #e8b263;
-  --chart-1: #b9a3f2; /* Violet */
-  --chart-2: #7fb6f2; /* Blue */
-  --chart-3: #82d6ac; /* Green */
-  --chart-4: #e8c46a; /* Yellow */
-  --chart-5: #f09a62; /* Orange */
-  --sidebar: #171b25;
-  --sidebar-foreground: #e4e6ec;
-  --sidebar-primary: #e8b263;
-  --sidebar-primary-foreground: #1b1408;
-  --sidebar-accent: #242a38;
-  --sidebar-accent-foreground: #e4e6ec;
-  --sidebar-border: #2a3142;
-  --sidebar-ring: #e8b263;
+/* Ink: the same paper-and-ink family after dark, warm near-black ground
+   with paper-colored type; the seal red brightens to stay legible. */
+.dark {
+  --background: #191714;
+  --foreground: #ece6d8;
+  --card: #201d19;
+  --card-foreground: #ece6d8;
+  --popover: #26221d;
+  --popover-foreground: #ece6d8;
+  --primary: #ece6d8;
+  --primary-foreground: #191714;
+  --secondary: #2a2621;
+  --secondary-foreground: #ece6d8;
+  --muted: #2a2621;
+  --muted-foreground: #a39a89;
+  --accent: #332e27;
+  --accent-foreground: #ece6d8;
+  --destructive: #d4593f;
+  --border: #383229;
+  --input: #433c31;
+  --ring: #d4593f;
+  --chart-1: #7fa3b8; /* Ink blue */
+  --chart-2: #cf5b41; /* Seal red */
+  --chart-3: #93a86a; /* Moss */
+  --chart-4: #d0a25c; /* Ochre */
+  --chart-5: #a8829a; /* Plum */
+  --sidebar: #1d1a16;
+  --sidebar-foreground: #ece6d8;
+  --sidebar-primary: #ece6d8;
+  --sidebar-primary-foreground: #191714;
+  --sidebar-accent: #2a2621;
+  --sidebar-accent-foreground: #ece6d8;
+  --sidebar-border: #383229;
+  --sidebar-ring: #d4593f;
 }
 
 /* * SHIKI CODE BLOCKS - always-dark editor style with CSS line numbers */
