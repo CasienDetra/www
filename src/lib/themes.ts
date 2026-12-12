@@ -5,11 +5,11 @@ export interface ThemeDef {
 }
 
 export const themes: ThemeDef[] = [
-  { id: "light", label: "Light", dark: false },
-  { id: "dark", label: "Dark", dark: true },
+  { id: "paper", label: "Paper", dark: false },
+  { id: "ink", label: "Ink", dark: true },
 ];
 
-export const defaultTheme = "dark";
+export const defaultTheme = "paper";
 
 /**
  * One-time migration map: every pre-two-theme id (including the older
@@ -17,15 +17,17 @@ export const defaultTheme = "dark";
  * from before the trim keeps working instead of falling back to default.
  */
 export const themeMap: Record<string, string> = {
-  dark: "dark",
-  light: "light",
-  "oled-dark": "dark",
-  "gruvbox-dark": "dark",
-  "catppuccin-mocha": "dark",
-  "solarized-dark": "dark",
-  "gruvbox-light": "light",
-  "catppuccin-latte": "light",
-  "solarized-light": "light",
+  paper: "paper",
+  ink: "ink",
+  light: "paper",
+  dark: "ink",
+  "oled-dark": "ink",
+  "gruvbox-dark": "ink",
+  "catppuccin-mocha": "ink",
+  "solarized-dark": "ink",
+  "gruvbox-light": "paper",
+  "catppuccin-latte": "paper",
+  "solarized-light": "paper",
 };
 
 export function applyTheme(theme: ThemeDef): void {

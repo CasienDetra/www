@@ -6,7 +6,7 @@ import { RiMoonLine, RiSunLine } from "@remixicon/react";
 import { themes, applyTheme } from "@/lib/themes";
 
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
 
   // stays in sync with theme changes made outside this button (e.g. after view transitions)
   useEffect(() => {
