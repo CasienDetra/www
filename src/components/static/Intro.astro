@@ -1,5 +1,5 @@
 ---
-import { RiArrowDownSLine } from "@remixicon/react";
+import { RiEyeLine, RiEyeOffLine } from "@remixicon/react";
 import KoiPond from "@/components/client/KoiPond";
 
 const bioLines = [
@@ -55,9 +55,19 @@ const rows = Array.from({ length: BG_ROWS }, (_, r) => {
             </p>
         ))}
     </div>
-    <a href="#introduction" data-koi-dim class="relative z-10 text-sm text-secondary-foreground/80 hover:text-foreground animation">
-        more about me <RiArrowDownSLine className="inline size-4" />
-    </a>
+    <button
+        id="introToggle"
+        type="button"
+        aria-expanded="true"
+        aria-controls="introBlock"
+        aria-label="Hide intro"
+        title="Hide intro"
+        data-koi-dim
+        class="absolute bottom-4 right-4 z-10 inline-flex items-center justify-center text-secondary-foreground/60 transition-colors hover:text-foreground"
+    >
+        <RiEyeLine className="size-4" data-icon-on />
+        <RiEyeOffLine className="hidden size-4" data-icon-off />
+    </button>
 </section>
 
 <script>
@@ -71,6 +81,21 @@ const rows = Array.from({ length: BG_ROWS }, (_, r) => {
             Math.sin(y * 0.20 + t * 0.8 + 1.3) * 0.15
         );
     }
+
+    document.addEventListener("astro:page-load", () => {
+        const btn = document.getElementById("introToggle");
+        const block = document.getElementById("introBlock");
+        if (!btn || !block) return;
+        btn.addEventListener("click", () => {
+            block.hidden = !block.hidden;
+            const label = block.hidden ? "Show intro" : "Hide intro";
+            btn.setAttribute("aria-label", label);
+            btn.setAttribute("title", label);
+            btn.setAttribute("aria-expanded", String(!block.hidden));
+            btn.querySelector("[data-icon-on]")?.classList.toggle("hidden", block.hidden);
+            btn.querySelector("[data-icon-off]")?.classList.toggle("hidden", !block.hidden);
+        });
+    });
 
     document.addEventListener("astro:page-load", () => {
         const block = document.getElementById("introBlock");

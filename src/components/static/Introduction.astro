@@ -1,5 +1,6 @@
 ---
 import { buttonVariants } from "../ui/button";
+import { cn } from "@/lib/utils";
 import { RiArrowRightLine } from "@remixicon/react";
 import site_config from "@/site-config.json";import type { siteConfig } from "@/lib/types";
 import { SocialIcon, SubHeadingIcon } from "@/lib/icons";
@@ -91,7 +92,7 @@ import piconbg from "@/assets/pic-no_bg.png";
         </div>
 
         <!-- Buttons -->
-        <div class="mt-10 flex flex-wrap gap-3">
+        <div class="mt-10 flex flex-wrap gap-0">
             {
                 site_config.introduction.ctaItems &&
                     site_config.introduction.ctaItems.map((cta) => (
@@ -99,10 +100,13 @@ import piconbg from "@/assets/pic-no_bg.png";
                             href={cta.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class={`${buttonVariants({
-                                variant: cta.variant as siteConfig["introduction"]["ctaItems"][number]["variant"],
-                                size: "default",
-                            })} group`}
+                            class={cn(
+                                buttonVariants({
+                                    variant: cta.variant as siteConfig["introduction"]["ctaItems"][number]["variant"],
+                                    size: "default",
+                                }),
+                                "rounded-none group",
+                            )}
                         >
                             <span class="text-sm leading-relaxed opacity-90">
                                 {cta.label}
@@ -119,10 +123,13 @@ import piconbg from "@/assets/pic-no_bg.png";
                         href={site_config.introduction.support.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class={`${buttonVariants({
-                            variant: site_config.introduction.support.variant as siteConfig["introduction"]["ctaItems"][number]["variant"],
-                            size: "default",
-                        })} group`}
+                        class={cn(
+                            buttonVariants({
+                                variant: site_config.introduction.support.variant as siteConfig["introduction"]["ctaItems"][number]["variant"],
+                                size: "default",
+                            }),
+                            "rounded-none group",
+                        )}
                     >
                         <span class="text-sm leading-relaxed opacity-90">
                             {site_config.introduction.support.label}
