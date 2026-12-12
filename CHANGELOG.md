@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [v3.19.0](https://github.com/undefined/undefined/releases/tag/v3.19.0) | 2026-12-12
+
+### Features
+- home: refresh portrait and favicon, pin intro toggle in corner [2074d37](https://github.com/undefined/undefined/commit/2074d37)
+- theme: replace palettes with paper and ink themes [f10ddad](https://github.com/undefined/undefined/commit/f10ddad)
+
 ## [v3.18.0](https://github.com/undefined/undefined/releases/tag/v3.18.0) | 2026-12-04
 
 ### Features
